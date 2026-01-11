@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11-Todo Lost</title>
+</head>
+<body>
+
+    <p>Todo List Practice 2</p>
+    <input type="text" class="js-input" placeholder="Add todo">
+    <button onclick="addToList()">Add</button>
+    <div class="js-display-dom"></div>
+
+    <script>
+
+        let todolist=[]
+
+        renderTodo()
+        function renderTodo(){
+            let todolistHTML=''  //Accumulator variable
+            const displayElement=document.querySelector('.js-display-dom') // this gets the div element into our js
+
+            for(let i=0;i<todolist.length;i++){  //Looping through the array
+
+                const todo=todolist[i]           //Get each todo in the array one by one
+
+                const html=`<div>${todo}
+                                 <button>Delete</button>
+                            </div>` //Generating a paragraph element in js
+
+                todolistHTML+=html               //Adding the generated paragraph element into the accumulator   variable
+            }
+           
+           displayElement.innerHTML=todolistHTML;  //render the generated p element to the DOM div tag
+        }
+        
+        //This function get todo from the input field and add it to the todolist array using push methode
+        function addToList(){
+            const inputElement=document.querySelector('.js-input')
+            const todo=inputElement.value
+
+            todolist.push(todo)
+            inputElement.value=''
+
+            renderTodo()
+            // console.log(todolist)
+        }
+
+    </script>
+    
+</body>
+</html>

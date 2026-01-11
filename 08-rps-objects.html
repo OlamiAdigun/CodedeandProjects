@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPS with Objects</title>
+
+        <style>
+             body{
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            font-family: Arial, Helvetica, sans-serif;
+            
+        }
+      
+        .home-container{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 80%;
+            left: 45%;
+        }
+         ul li{
+            list-style: none;
+        }
+        ul li a{
+            text-decoration: none;
+            color: black;
+            font-size: 25px;
+        }
+        p{
+            color:rgb(9, 113, 158);
+        }
+        .rps-container{
+           display: flex;
+           align-items: center;
+           justify-content: center;
+        }
+        button{
+            margin: 20px;
+            padding: 15px 25px;
+            background-color: rgb(9, 113, 158);
+            color: white;
+            font-size: 1rem;
+            width: 100px;
+            height: 100px;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 50%;
+        }
+        button:hover{
+            font-size: 20px;
+            opacity: 90%;
+            transition: 2s;
+            background: black;
+            color: white;
+            box-shadow: 5px 4px 4px rgba(0, 0, 0, 0.5);
+            transform: scale(1.1);
+            border: 1px solid rgb(229, 229, 137);
+            border-radius: 2px;
+        }
+        .changeonclick{
+            background-color: rgb(30, 30, 30);
+            color: aqua;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <pre>06/01/2026</pre>
+        <h1>Rock-Paper-Scissors</h1>
+        <h3>Rules of The Game:</h3>
+        <p><b><span>Rock beats Scissors</span><span>--Paper beats Rock</span><span>--Scissors beats Paper</span></b></p>
+    </div>
+    <div class="rps-container">
+        <button onclick="playeGame('rock')">
+        Rock
+        </button>
+        <button onclick="playeGame('paper')">
+            Paper
+        </button>
+        <button onclick="playeGame('scissors')">
+            Scissors
+        </button>
+        <button onclick="
+        score.wins=0
+        score.losses=0
+        score.ties=0
+    ">Reset Score</button>
+
+    </div>
+     <div class="home-container">
+            <ul>
+                <li><a href="index-compilation.html">Home</a></li>
+            </ul>
+            
+    </div>
+    
+
+    <script>
+        const score={
+            wins:0,
+            losses:0,
+            ties:0
+        }
+        function playeGame(playerMove){
+           
+            let computerMove=genComputerMove();
+            if(playerMove==='rock'){
+                 if(computerMove==='rock'){
+                    result='Tie'
+                }else if(computerMove==='paper'){
+                    result='You lose'
+                }else if(computerMove==='scissors'){
+                    result='You win'
+                }
+
+            } else if(playerMove==='paper'){
+                if(computerMove==='rock'){
+                result='You win'
+                }else if(computerMove==='paper'){
+                    result='Tie'
+                }else if(computerMove==='scissors'){
+                    result='You lose'
+                }
+                
+            }else if(playerMove==='scissors'){
+                if(computerMove==='rock'){
+                    result='Tie'
+                }else if(computerMove==='paper'){
+                    result='You lose'
+                }else if(computerMove==='scissors'){
+                    result='You win'
+                }
+            }
+
+            if(result==='You win'){
+                score.wins+=1
+            }else if(result==='You lose'){
+                score.losses+=1
+            }else if(result==='Tie'){
+                score.ties+=1
+            }
+    
+            alert(`You picked ${playerMove} and computer picked ${computerMove}. ${result}
+Wins:${score.wins} Losses:${score.losses} Ties:${score.ties}`)
+        }
+        function genComputerMove(){
+            const randomNum=Math.floor(Math.random()*3)+1;
+            let computerMove=''
+
+            if(randomNum===1){
+                computerMove='rock'
+            }else if(randomNum===2){
+                computerMove='paper'
+            }else if(randomNum===3){
+                computerMove='scissors'
+            }
+            return computerMove;
+
+        }
+
+    </script>
+    
+</body>
+</html>

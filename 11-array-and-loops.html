@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11-Array and Loops</title>
+</head>
+<body>
+
+    <script>
+
+        //Array is a type of value that can hold multiple values in a single variable.
+        //Arrays are used to store multiple values in a single variable.
+        const fruits=['apple','banana','mango','orange']
+        console.log(fruits)
+        console.log(fruits[0]) //accessing array element using index
+        console.log(fruits[2]) //accessing array element using index
+        console.log(fruits.length) //length of array
+        console.log(typeof fruits)
+        console.log(Array.isArray(fruits)) //check if variable is array or not
+        console.log(fruits[fruits.length-1]) //accessing last element of array
+        console.log(fruits.push('grapes')) //add element at the end of array
+        console.log(fruits)
+        console.log(fruits.pop()) //remove element from the end of array
+        console.log(fruits)
+        console.log(fruits.unshift('kiwi')) //add element at the beginning of array
+        console.log(fruits)
+        console.log(fruits.shift()) //remove element from the beginning of array
+        console.log(fruits)
+        console.log(fruits.indexOf('mango')) //get index of element in array
+        console.log(fruits.includes('banana')) //check if element is present in array or not
+        console.log(fruits.reverse()) //reverse the array
+        console.log(fruits) //original array is also modified
+        console.log(fruits.sort()) //sort the array
+        console.log(fruits) //original array is also modified
+        console.log(fruits.slice(1,3)) //get a portion of the array
+        console.log(fruits) //original array is not modified
+        console.log(fruits.splice(1,2,'kiwi','grapes')) //remove elements from array and add new elements
+        console.log(fruits) //original array is modified
+
+        //Looping through array
+        console.log('---Using forEach loop---')
+        fruits.forEach(function(fruit){     
+            console.log(fruit)
+        })
+
+        console.log('---Using for of loop---')
+        for(const fruit of fruits){
+            console.log(fruit)
+        }
+
+        console.log('---Using for loop---')
+        for(let i=0;i<fruits.length;i++){
+            console.log(fruits[i])
+        }
+
+        console.log('---Using while loop---')
+        let i=0 
+        while(i<fruits.length){
+            console.log(fruits[i])
+            i++
+        }
+        
+        console.log('---Accumulator partern---')
+        const nums=[1,2,5]
+        let total=0
+
+        nums.forEach(function(num){
+            total+=num
+            console.log(total)
+        })
+         console.log(total)
+    //    time:9:15:00
+
+       
+    </script>
+    
+</body>
+</html>

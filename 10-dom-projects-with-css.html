@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM projects</title>
+    <link rel="stylesheet" href="10-dom-projects-style.css">
+</head>
+<body>
+  <div class="container"> 
+    <p>YouTube Subscribe Button</p>
+    <button class="js-subscribe btn-sub" onclick="subscribe()">Subscribe</button><br><br><br>
+
+    <p>Rock Paper Scissors</p>
+    <a href="09-rps-objects-dom.html">Click here</a><br><br><br>
+
+    <p>Todo-List</p>
+    <a href="11-todo-list-on-dom-final.html">Click here</a>
+
+    <p>Jumia Shipping Calculator</p>
+    <p>Order under 2500 Naira- +500 Shipping Charge</p>
+    <p>Order above 2500 Naira- FREE Shipping</p>
+    <input type="number" name="" class="js-cost-input" onkeypress="handleEnter(event)">
+    <button onclick="shippingCost()">Calculate</button>
+    <p class="js-calculate"></p>
+  </div>
+    
+
+    <script>
+
+      function handleEnter(event){
+        if(event.key==='Enter'){
+           shippingCost()
+        }
+        
+       }
+
+       function shippingCost(){
+          const inputElement=document.querySelector('.js-cost-input')
+          let cost=Number(inputElement.value)
+
+          if(cost<=2500){
+            cost+=500
+          }else{
+            cost
+          }
+          document.querySelector('.js-calculate').innerHTML=cost
+          document.querySelector('.js-cost-input').value=' '
+       }
+       
+        function subscribe(){
+            let btnElement= document.querySelector('.js-subscribe')
+
+            if(btnElement.innerHTML==='Subscribe'){
+                btnElement.innerHTML='Subscribed'
+            }else{
+                btnElement.innerHTML='Subscribe'
+            }
+        }
+
+    </script>
+    
+</body>
+</html>

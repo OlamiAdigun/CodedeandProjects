@@ -1,0 +1,48 @@
+body{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: rgb(211, 185, 185);
+}
+.container{
+    background: salmon;
+    padding: 50px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0 ,0 ,0 ,0.3);
+    margin: 30px;
+}
+.textarea{
+     resize: none;
+     width: 100%;
+     height: 100px;
+     font-size: 18px;
+     padding: 10px;
+     box-sizing: border-box;
+     border: none;
+}
+.counter-container{
+    display: flex;
+    justify-content: space-between;
+}
+.counter-container p{
+    margin: 10px 20px;
+    font-weight: 600;
+    color: rgb(88, 86, 86);
+}
+.total-counter{
+    background: lightgoldenrodyellow;
+    padding: 10px;
+    border-radius: 50%;
+    color: red;
+    font-weight: 700;
+}
+.remaining-counter{
+    background: lightgreen;
+    padding: 10px;
+    border-radius: 50%;
+    color: green;
+    font-weight: 700;
+}

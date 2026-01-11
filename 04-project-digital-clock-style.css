@@ -1,0 +1,63 @@
+body{
+    padding: 0;
+    margin: 0;
+    background-image: url('Yaseer.jpg');
+    background-repeat: none;
+    background-size: cover;
+    height: 100vh;
+    overflow: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    flex-direction: column;
+}
+h1{
+    background-color:salmon;
+    padding: 10px;
+    /* word-spacing: 10px; */
+    text-transform: uppercase;
+    border-radius: 10px;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 10px;
+    box-shadow: 10px 4px 8px hsl(0, 100%, 10%);
+}
+.clock-container{
+    display: flex;
+    position: relative;
+}
+.clock-container div{
+    margin: 5px;
+   
+}
+.clock-container span{
+    width: 100px;
+    height: 80px;
+    font-size: 50px;
+    background-color: black;
+    color: white;
+    opacity: .5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-shadow: 2px 4px 2px rgba(21, 49, 188, 1);
+}
+.clock-container .text{
+    height: 30px;
+    font-size: 15px;
+    font-weight: 700; 
+    text-transform: uppercase;
+    background-color: rgb(100, 100, 241);
+    opacity: 0.8;
+}
+#ampm{
+    position: absolute;
+    bottom: 0;
+    font-size: 20px;
+    width: 60px;
+    height: 30px;
+    background-color: red;
+    font-weight: bold;
+}

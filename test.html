@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container"></div>
+
+    <script>
+        
+        const career=['Freelancer','Instructor','Frontend Developer','Engineer']
+        const containerEle=document.querySelector('.container')
+        let careerIndex=0
+        let charIndex=0
+        
+        updateText()
+       function updateText(){
+        charIndex++
+        containerEle.innerHTML=`<h1>I am ${career[careerIndex].slice(0,1)==='I'||career[careerIndex].slice(0,1)==='E'?'an':'a'} ${career[careerIndex].slice(0,charIndex)}</h2>`
+    
+        setTimeout(()=>{
+             if(charIndex===career[careerIndex].length){
+                careerIndex++
+                charIndex=0 
+            }
+            if(careerIndex===career.length){
+                careerIndex=0
+            }
+
+            updateText()
+
+        },1000)
+
+       } 
+       
+
+
+    </script>
+    
+</body>
+</html>

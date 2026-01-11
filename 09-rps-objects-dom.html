@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPS with Objects</title>
+    <link rel="stylesheet" href="09-rps-objects-dom-style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="moves-btn">
+            <button onclick="playeGame('rock')" class="moves-btn-bg"><img src="rock-emoji.png" alt="" class="move-icon"></button>
+            <button onclick="playeGame('paper')" class="moves-btn-bg"> <img src="paper-emoji.png" alt="" class="move-icon"> </button>
+            <button onclick="playeGame('scissors')" class="moves-btn-bg"> <img src="scissors-emoji.png" alt="" class="move-icon"> </button>
+        </div>
+        
+        <p class="js-score"></p>
+        <p class="js-result"></p>
+        <p class="js-display"></p>
+
+        <button onclick="
+        score.wins=0
+        score.losses=0
+        score.ties=0
+        document.querySelector('.js-score').innerHTML=`Wins:${score.wins} Losses:${score.losses} Ties:${score.ties}`
+        " class="reset-btn">Reset Score</button>
+
+    </div>
+   
+
+    <script src="10-rps-objects-dom-js.js"></script>
+    
+</body>
+</html>

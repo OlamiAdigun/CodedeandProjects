@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects</title>
+</head>
+<body>
+
+
+    <script>
+       
+    //  const products={
+    //     name:'socks',
+    //     price:'1000',
+    //     ['delivery-time']:'2 hrs',
+    //     rating:{
+    //         stars:4.5,
+    //         count:87
+    //     },
+    //     fun:function func1(){
+    //         console.log('function inside an object')
+    //     }
+    //  }
+
+    //  console.log(products)
+    //  console.log(products.name)
+    //  console.log(products.price) //dot notation
+    //  console.log(products.name='trousers')
+    //  console.log(products)
+
+    //  delete products.name
+    //  console.log(products)
+    //  console.log(products['delivery-time'])
+    //  console.log(typeof products.fun())
+    // products.fun()
+
+    // JSON.stringify()
+    // console.log(JSON.stringify(products))
+    // console.log(JSON.parse(JSON.stringify(products)))
+
+    console.log('hello'.length)   //auto-boxing
+    console.log('hello'.toUpperCase())
+
+
+    //objects are references
+    const obj1={
+        message:'hello'
+    }
+
+    const obj2=obj1  //copy by reference
+    console.log(typeof obj2)
+
+    obj1.message='nuruljanah' //note that using const does not stop us from reaching the value in the object but 
+                              //it only stop us from changing the reference to the memory where the value is saved
+    console.log(obj1)
+    console.log(obj2)
+
+    const obj3='nuruljanah'
+    console.log(obj1===obj3)
+
+    const obj4={
+        message:'olamilekan'
+    }
+    // const message=obj4.meaage
+    const {message}=obj4  //object destructuring and it can take multiple properties
+    console.log(message)
+
+    </script>
+    
+</body>
+</html>

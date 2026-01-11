@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors Function</title>
+
+    <style>
+             body{
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+        }
+        .container{
+             display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* flex-direction: column; */
+
+        }
+        .home-container{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 65%;
+            left: 45%;
+        }
+         ul li{
+            list-style: none;
+        }
+        ul li a{
+            text-decoration: none;
+            color: black;
+            font-size: 25px;
+        }
+        button{
+            margin: 20px;
+            padding: 15px 25px;
+            background-color: lightgray;
+            font-size: 1rem;
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 50%;
+        }
+        button:hover{
+            font-size: 20px;
+            opacity: 90%;
+            transition: 2s;
+            color: rgb(9, 113, 158);
+            box-shadow: 5px 4px 4px rgba(0, 0, 0, 0.5);
+            transform: scale(1.1);
+            border: 1px solid black;
+        }
+        .changeonclick{
+            background-color: rgb(30, 30, 30);
+            color: aqua;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       <button onclick="playeGame('rock')">
+        Rock
+        </button>
+        <button onclick="playeGame('paper')">
+            Paper
+        </button>
+        <button onclick="playeGame('scissors')">
+            Scissors
+        </button>
+    </div>
+
+    <div class="home-container">
+            <ul>
+                <li><a href="index-compilation.html">Home</a></li>
+            </ul>
+            
+    </div>
+    
+
+
+    <script>
+        function playeGame(playerMove){
+           
+            let computerMove=genComputerMove();
+            if(playerMove==='rock'){
+                 if(computerMove==='rock'){
+                    result='Tie'
+                }else if(computerMove==='paper'){
+                    result='You lose'
+                }else if(computerMove==='scissors'){
+                    result='You win'
+                }
+
+            } else if(playerMove==='paper'){
+                if(computerMove==='rock'){
+                    result='You win'
+                }else if(computerMove==='paper'){
+                    result='Tie'
+                }else if(computerMove==='scissors'){
+                    result='You lose'
+                }
+                
+            }else if(playerMove==='scissors'){
+                if(computerMove==='rock'){
+                    result='Tie'
+                }else if(computerMove==='paper'){
+                    result='You lose'
+                }else if(computerMove==='scissors'){
+                    result='You win'
+                }
+            }
+    
+            alert(`You picked ${playerMove} and computer picked ${computerMove}. ${result}`)
+        }
+        function genComputerMove(){
+            const randomNum=Math.floor(Math.random()*3)+1;
+            let computerMove=''
+
+            if(randomNum===1){
+                computerMove='rock'
+            }else if(randomNum===2){
+                computerMove='paper'
+            }else if(randomNum===3){
+                computerMove='scissors'
+            }
+            return computerMove;
+
+        }
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09-DOM-Exercises</title>
+    <style>
+        .changeColor{
+        background-color: rgb(123, 79, 79);
+        padding: 5px 10px;
+        font-size: 18px;
+        color: white;
+        border: none;
+        outline: none;
+        border-radius: 5px;
+      }
+    </style>
+</head>
+<body>
+    <button>9a</button>
+    <button class="btn-9b" onclick="btnStatus()">9b</button>
+    <button class="js-head" onclick="checkheadState()">heads</button>
+    <button class="js-tail" onclick="checktailState()">tails</button>
+    <p class="js-display"></p>
+
+    <input type="text" class="js-input" onkeypress="handleEnterkey(event)">
+    <button onclick="handleSubmit()">Submit</button>
+    <p class="js-displayElement"></p>
+
+    <script>
+        /*//9a
+        const btnElement9a=document.querySelector('button')
+        console.log(btnElement9a)
+        */
+
+    /*//9b
+       function btnStatus(){
+       const btnElement9b=document.querySelector('.btn-9b')
+
+       if(btnElement9b.innerHTML==='9b'){
+          btnElement9b.innerHTML='9b Done'
+          btnElement9b.classList.add('changeColor')
+       }else{
+          btnElement9b.innerHTML='9b'
+          btnElement9b.classList.remove('changeColor')
+       }
+    }
+     */
+    
+     /*
+     function checkheadState(){
+        const headElement=document.querySelector('.js-head')
+        const displayElement=document.querySelector('.js-display')
+        const head=headElement.innerHTML
+        if(headElement.innerHTML==='heads'){
+            displayElement.innerHTML=`You chose:${head}`
+        }
+     }
+     function checktailState(){
+        const tailElement=document.querySelector('.js-tail')
+        const displayElement=document.querySelector('.js-display')
+        const tail=tailElement.innerHTML
+        if(tailElement.innerHTML==='tails'){
+            displayElement.innerHTML=`You chose:${tail}`
+        }
+     }
+    */
+
+    function handleSubmit(){
+        const inputElement=document.querySelector('.js-input')
+        const displayInput=document.querySelector('.js-displayElement')
+        let name=inputElement.value
+        displayInput.innerHTML=`My name: ${name}`
+        inputElement.value=''
+
+    }
+    function handleEnterkey(event){
+        if(event.key==='Enter'){
+            const inputElement=document.querySelector('.js-input')
+            const displayInput=document.querySelector('.js-displayElement')
+            let name=inputElement.value
+            displayInput.innerHTML=`My name: ${name}`
+            inputElement.value=''
+        }
+    }
+
+
+
+
+
+
+
+    </script>
+    
+</body>
+</html>

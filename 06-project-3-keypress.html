@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0404041b;
+        }
+
+        #insert{
+            background-color: rgb(160, 138, 138);
+            padding: 30px;
+            border: 1px solid black;
+            border-radius: 5px;
+        }
+        .key{
+            background: lightcoral;
+            padding: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .key:hover{
+            opacity: 10px;
+            color: rgb(87, 74, 3);
+            transition: 2s ease;
+            transform: scale(1.2);
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="insert">
+        <div class="key">Press any key to get the keyCode</div>
+    </div>
+    
+
+    <script>
+
+        const insertEle=document.getElementById('insert')
+        window.addEventListener('keydown',event=>{
+            insertEle.innerHTML=`
+               <div class='key'>
+                  ${event.key===" " ? "space":event.key }
+                  <small>event.key</small>
+               </div>
+               <div class='key'>
+                  ${event.keyCode}
+                  <small>event.keyCode</small>
+               </div>
+               <div class='key'>
+                  ${event.code}
+                  <small>event.code</small>
+               </div>
+            `
+        })
+
+    </script>
+</body>
+</html>

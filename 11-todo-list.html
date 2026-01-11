@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11-Todo Lost</title>
+</head>
+<body>
+
+    <p>Todo List Practice 1</p>
+    <input type="text" class="js-input" placeholder="Add todo">
+    <button onclick="addToList()">Add</button>
+
+    <script>
+        let todolist=[]
+        function addToList(){
+            const inputElement=document.querySelector('.js-input')
+            const todo=inputElement.value
+
+            todolist.push(todo)
+            console.log(todolist)
+            inputElement.value=''
+
+        }
+
+    </script>
+    
+</body>
+</html>

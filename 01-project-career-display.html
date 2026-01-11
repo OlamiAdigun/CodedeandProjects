@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoRTFOLIO</title>
+</head>
+<body>
+
+    <div></div>
+    <div class="container">
+        <p class="js-career-display"></p>
+    </div>
+
+
+
+
+
+    <script>
+        const paraElement=document.querySelector('.js-career-display')
+        const career=['Frontend Developer','Data Analyst','Electrical Engineer','Washing Line Operation Engineer']
+        
+        let careerIndex=0
+        let charIndex=0
+        renderCareer()
+        function renderCareer(){
+            charIndex++
+            paraElement.innerHTML=`<h1>I am ${career[careerIndex].slice(0,1)==='E'? "an":"a"} 
+                ${career[careerIndex].slice(0,charIndex)}</h1>`
+
+            if(charIndex===career[careerIndex].length){
+                careerIndex++
+                charIndex=0
+            }
+            if(careerIndex===career.length){
+                careerIndex=0
+            }
+            setTimeout(renderCareer,100)
+        }
+    </script>
+    
+</body>
+</html>

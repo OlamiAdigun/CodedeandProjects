@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials Display</title>
+    <link rel="stylesheet" href="02-project-style.css">
+</head>
+<body>
+
+    <div class="container-testimonial">
+        <img src="Yaseer.jpg" alt="">
+        <p id="text"></p>
+        <p id="name"></p>
+    </div>
+
+
+    <script>
+        const testimonials=[
+                        {name:'Nurullahi',
+                         text:'(1)Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi saepe consequatur accusantium assumenda esse repellat aliquid harum maxime eum neque!'},
+                        {name:'Adigun',
+                         text:'(2)Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi saepe consequatur accusantium assumenda esse repellat aliquid harum maxime eum neque!'},
+                        {name:'Olorogun',
+                         text:'(3)Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi saepe consequatur accusantium assumenda esse repellat aliquid harum maxime eum neque!'}]
+
+        const nameEle=document.getElementById('name')
+        const textEle=document.getElementById('text')
+        let id=0
+        
+        updateTestimonials()    
+        
+        
+        function updateTestimonials(){
+            
+            const {name,text}=testimonials[id]
+            
+            textEle.innerHTML=text
+            nameEle.innerHTML=name
+
+            id+=1;
+            if(id===testimonials.length){
+                id=0
+            }
+            setTimeout(updateTestimonials,2000)
+            
+        }
+    </script>
+    
+</body>
+</html>

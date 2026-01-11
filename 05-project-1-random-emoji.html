@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- //Random Emoji generator and background color changing  04/01/2026 -->
+    <style>
+        body{
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        #emoji{
+            font-size: 10rem;
+            filter: grayscale(1);
+            cursor: pointer;
+            transition-property: transform filter;
+            transition-duration: 200ms;
+        }
+        #emoji:hover{
+            transform: scale(1.2);
+            filter: grayscale(0);
+        }
+
+        #bg-color{
+            margin-top: 20px;
+            padding: 10px 35px;
+            font-size: 20px;
+            font-weight: 700;
+            background-color: lightgreen;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+
+        #bg-color:hover{
+            opacity: 0.9;
+            transition: 3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="emoji">🤣</div>
+    <button id="bg-color">Color</button>
+
+    <script>
+
+        //Random Emoji generator and background color changing  04/01/2026
+
+        const emoji=document.querySelector('#emoji')
+        const emojis=["😁","😉","😎","😘","😂","😒","🤗"];
+
+        emoji.addEventListener('mouseover',()=>{
+            emoji.innerHTML=emojis[Math.floor(Math.random()*emojis.length)]
+        })
+
+        const colorlist=['teal','steelblue','lightblue','cosmon','brown']
+        const btnEle=document.querySelector('#bg-color')
+        const bodyEle=document.body
+
+        btnEle.addEventListener('click',()=>{
+            bodyEle.style.background=colorlist[Math.floor(Math.random()*colorlist.length)]
+            emoji.innerHTML=emojis[Math.floor(Math.random()*emojis.length)]
+        })
+
+
+    </script>
+    
+</body>
+</html>
